@@ -1,7 +1,7 @@
 rex.bind("cmd+k", "search_keybindings")
 rex.bind("ctrl+space>shift+/", "client.key_hints.show")
 rex.bind("ctrl+space>space", "session.switch")
--- rex.bind("ctrl+space>s", "session.previous")
+rex.bind("ctrl+space>s", "toggle_session")
 -- rex.bind("ctrl+space>shift+9", "session.previous")
 -- rex.bind("ctrl+space>shift+0", "session.next")
 rex.bind("ctrl+space>shift+c", "session.new")
@@ -44,6 +44,18 @@ rex.bind("repeat/=", "pane.balance")
 
 -- iTerm2 sends EOT on Forward Delete, not on Backspace.
 rex.bind("delete", "pane.send_key", { key = "ctrl+d" })
+
+rex.action({
+	name = "toggle_session",
+	title = "Toggle Last Session",
+	run = function(ctx)
+		-- Start from current focus each time, skipping panes in this session.
+		local last = assert(rex.call("focus_history.reverse", { not_session_id = ctx.session_id }))
+		if last.reversed then
+			rex.client.queue("session.select", { session_id = last.session_id })
+		end
+	end,
+})
 
 rex.action({
 	name = "toggle_floating",
@@ -93,7 +105,7 @@ local titles = {
 	search_keybindings = "Search Keybindings",
 	["client.key_hints.show"] = "Show Prefix Hints",
 	["session.switch"] = "Session Picker",
-	["session.previous"] = "Previous Session",
+	toggle_session = "Toggle Last Session",
 	["session.new"] = "New Session",
 	["session.close"] = "Close Session",
 	["session.rename"] = "Rename Session",
