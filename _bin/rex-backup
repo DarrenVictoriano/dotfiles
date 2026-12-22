@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+exec swift "$(dirname "$0")/rex-settings.swift" backup

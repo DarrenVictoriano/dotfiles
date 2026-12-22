@@ -1,7 +1,7 @@
 rex.bind("cmd+k", "search_keybindings")
 rex.bind("ctrl+space>shift+/", "client.key_hints.show")
 rex.bind("ctrl+space>space", "session.switch")
-rex.bind("ctrl+space>s", "session.previous")
+-- rex.bind("ctrl+space>s", "session.previous")
 -- rex.bind("ctrl+space>shift+9", "session.previous")
 -- rex.bind("ctrl+space>shift+0", "session.next")
 rex.bind("ctrl+space>shift+c", "session.new")
@@ -14,7 +14,7 @@ rex.bind("ctrl+space>c", "client.tab.new")
 rex.bind("ctrl+space>,", "client.tab.rename")
 rex.bind("ctrl+space>shift+\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+space>-", "pane.split", { direction = "down" })
-rex.bind("ctrl+space>f", "pane.new_floating")
+rex.bind("ctrl+space>f", "toggle_floating")
 rex.bind("ctrl+space>z", "pane.zoom")
 rex.bind("ctrl+space>shift+1", "pane.move_to_new_tab") -- this is prefix + !
 rex.bind("ctrl+space>w", "pane.go_to")
@@ -45,6 +45,49 @@ rex.bind("repeat/=", "pane.balance")
 -- iTerm2 sends EOT on Forward Delete, not on Backspace.
 rex.bind("delete", "pane.send_key", { key = "ctrl+d" })
 
+rex.action({
+	name = "toggle_floating",
+	title = "Toggle Floating Pane",
+	run = function()
+		local view = assert(rex.session.view({}))
+		local active
+		for _, window in ipairs(view.windows or {}) do
+			if window.window_id == view.active_window_id then
+				active = window
+				break
+			end
+		end
+		if not active then
+			return
+		end
+
+		-- Layers are ordered back to front, so keep the topmost minimized one.
+		local hidden
+		for _, layer in ipairs(active.layers or {}) do
+			if layer.state == "minimized" then
+				hidden = layer.layer_id
+			elseif layer.kind == "floating" then
+				for _, block in ipairs(layer.blocks or {}) do
+					if block.block_id == active.focused_block_id then
+						-- Hide and Restore session
+						assert(rex.session.set_layer_state({ layer_id = layer.layer_id, state = "minimized" }))
+
+						-- Close and recreate session
+						-- assert(rex.session.close_layer({ layer_id = layer.layer_id }))
+						return
+					end
+				end
+			end
+		end
+
+		if hidden then
+			assert(rex.session.set_layer_state({ layer_id = hidden, state = "normal", focus = true }))
+		else
+			rex.client.queue("pane.new_floating")
+		end
+	end,
+})
+
 -- Keep this index after the bindings: rex.bindings() sees keys registered so far.
 local titles = {
 	search_keybindings = "Search Keybindings",
@@ -60,7 +103,7 @@ local titles = {
 	["client.tab.rename"] = "Rename Tab",
 	["client.close"] = "Close Pane, Tab or Window",
 	["pane.split"] = "Split Pane",
-	["pane.new_floating"] = "New Floating Pane",
+	toggle_floating = "Toggle Floating Pane",
 	["pane.zoom"] = "Toggle Pane Zoom",
 	["pane.move_to_new_tab"] = "Move Pane to New Tab",
 	["pane.go_to"] = "Go to Anything",

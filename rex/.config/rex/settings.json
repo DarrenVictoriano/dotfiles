@@ -1,0 +1,19 @@
+{
+  "Workspace.activityGrouping" : "priority",
+  "Workspace.appearance" : "system",
+  "Workspace.appIcon" : "shell",
+  "Workspace.darkThemeID" : "custom-3B5B0316-3E07-4BE9-A21F-B0E9E3A902E3",
+  "Workspace.interfaceStyle" : "blendTheme",
+  "Workspace.lightThemeID" : "merino-light",
+  "Workspace.sidebarCollapsed" : false,
+  "Workspace.sidebarPosition" : "right",
+  "Workspace.tabBarEdge" : "bottom",
+  "Workspace.tabIconTintMode" : "off",
+  "Workspace.tabStyle" : "horizontal",
+  "Workspace.terminalCursorRounded" : true,
+  "Workspace.terminalFontPointSize" : 13.5,
+  "Workspace.terminalImproveTextContrast" : false,
+  "Workspace.terminalOptionKeyBehavior" : "automatic",
+  "Workspace.terminalSmoothCursorMovement" : true,
+  "Workspace.terminalUseThemePalette" : false
+}
