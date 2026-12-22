@@ -71,6 +71,7 @@ rex.action({
 					if block.block_id == active.focused_block_id then
 						-- Hide and Restore session
 						assert(rex.session.set_layer_state({ layer_id = layer.layer_id, state = "minimized" }))
+
 						-- Close and recreate session
 						-- assert(rex.session.close_layer({ layer_id = layer.layer_id }))
 						return
