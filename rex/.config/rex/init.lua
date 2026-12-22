@@ -1,4 +1,5 @@
 rex.bind("cmd+k", "search_keybindings")
+rex.bind("ctrl+space>g", "client.palette.toggle")
 rex.bind("ctrl+space>shift+/", "client.key_hints.show")
 rex.bind("ctrl+space>space", "session.switch")
 rex.bind("ctrl+space>s", "toggle_session")
@@ -103,6 +104,7 @@ rex.action({
 -- Keep this index after the bindings: rex.bindings() sees keys registered so far.
 local titles = {
 	search_keybindings = "Search Keybindings",
+	["client.palette.toggle"] = "Command Palette",
 	["client.key_hints.show"] = "Show Prefix Hints",
 	["session.switch"] = "Session Picker",
 	toggle_session = "Toggle Last Session",
