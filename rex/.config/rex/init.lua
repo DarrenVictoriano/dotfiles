@@ -1,4 +1,5 @@
-rex.unbind("cmd+k")
+rex.bind("cmd+k", "search_keybindings")
+rex.bind("ctrl+space>shift+/", "client.key_hints.show")
 rex.bind("ctrl+space>space", "session.switch")
 rex.bind("ctrl+space>s", "session.previous")
 -- rex.bind("ctrl+space>shift+9", "session.previous")
@@ -43,3 +44,83 @@ rex.bind("repeat/=", "pane.balance")
 
 -- iTerm2 sends EOT on Forward Delete, not on Backspace.
 rex.bind("delete", "pane.send_key", { key = "ctrl+d" })
+
+-- Keep this index after the bindings: rex.bindings() sees keys registered so far.
+local titles = {
+	search_keybindings = "Search Keybindings",
+	["client.key_hints.show"] = "Show Prefix Hints",
+	["session.switch"] = "Session Picker",
+	["session.previous"] = "Previous Session",
+	["session.new"] = "New Session",
+	["session.close"] = "Close Session",
+	["session.rename"] = "Rename Session",
+	["client.config.reload"] = "Reload Configuration",
+	["client.tab.previous"] = "Previous Tab",
+	["client.tab.new"] = "New Tab",
+	["client.tab.rename"] = "Rename Tab",
+	["client.close"] = "Close Pane, Tab or Window",
+	["pane.split"] = "Split Pane",
+	["pane.new_floating"] = "New Floating Pane",
+	["pane.zoom"] = "Toggle Pane Zoom",
+	["pane.move_to_new_tab"] = "Move Pane to New Tab",
+	["pane.go_to"] = "Go to Anything",
+	["pane.copy_mode.enter"] = "Enter Copy Mode",
+	["pane.paste"] = "Paste",
+	["pane.focus"] = "Focus Pane",
+	["pane.resize"] = "Resize",
+	["pane.balance"] = "Balance Splits",
+	["pane.send_key"] = "Send",
+}
+
+local shifted = { ["1"] = "!", ["4"] = "$", ["9"] = "(", ["0"] = ")", ["/"] = "?", ["\\"] = "|" }
+local function shortcut(key)
+	key = key:gsub("^ctrl%+space>", "Prefix + ")
+	key = key:gsub("shift%+(.)$", function(k)
+		return shifted[k] or k:upper()
+	end)
+	key = key:gsub("ctrl%+", "Ctrl+"):gsub("cmd%+", "Cmd+")
+	key = key:gsub("%+([a-z])$", function(k)
+		return "+" .. k:upper()
+	end)
+	return (key:gsub("%a%a+", function(word)
+		return word:gsub("^%l", string.upper)
+	end))
+end
+
+local items = {}
+for i, binding in ipairs(rex.bindings()) do
+	local args = binding.args or {}
+	local action = binding.action or "Custom Function"
+	local label = titles[action] or action:gsub("[._]", " ")
+	local key = shortcut(binding.key)
+	if binding.mode then
+		key = (binding.mode == "repeat" and "Resize" or binding.mode) .. " > " .. key
+	end
+	if action == "client.mode.enter" or action == "client.mode.exit" then
+		local mode = args.name or binding.mode
+		label = (args.name and "Enter " or "Exit ") .. (mode == "repeat" and "Resize" or mode) .. " Mode"
+	end
+	if args.direction then
+		label = label .. " " .. args.direction:gsub("^%l", string.upper)
+	end
+	if args.amount then
+		label = label .. " (" .. args.amount .. ")"
+	end
+	if action == "pane.send_key" then
+		label = label .. " " .. shortcut(args.key)
+	end
+	items[i] = { id = tostring(i), title = label .. "    " .. key }
+end
+
+rex.action({
+	name = "search_keybindings",
+	title = "Search Keybindings",
+	run = function()
+		-- Reference only: never dispatch the selected action.
+		rex.ui.pick({
+			title = "Custom Keybindings",
+			placeholder = "Search actions or shortcuts (Prefix = Ctrl+Space)",
+			items = items,
+		})
+	end,
+})
