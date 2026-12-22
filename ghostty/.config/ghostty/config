@@ -7,7 +7,7 @@ config-file = ?"~/.config/ghosttymarchy/omarchy-config"
 shell-integration = zsh
 shell-integration-features = no-cursor,ssh-env
 
-font-size = 14
+font-size = 23
 font-family = "CaskaydiaMono Nerd Font"
 font-style = Regular
 
