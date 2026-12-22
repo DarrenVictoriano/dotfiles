@@ -40,6 +40,23 @@ kubectl and Google Cloud CLI are intentionally not installed. Their aliases and
 Oh My Zsh plugins remain configured for machines where those tools are installed
 manually.
 
+## Rex Preferences (macOS)
+
+Stow links `init.lua` for keybindings and actions. Rex stores its UI preferences
+separately. From the repository root, run `_bin/rex-backup` after changing them.
+Review both files in `rex/.config/rex/` before committing:
+
+- `settings.json` contains `Workspace.*` preferences except for custom themes and
+  local state excluded by `isPortable` in `_bin/rex-settings.swift`.
+- `themes.json` contains the decoded custom themes. Keep theme IDs consistent
+  with the selected themes in `settings.json` when editing by hand.
+
+On another Mac, **quit Rex** and run `_bin/rex-restore` from Terminal or Ghostty,
+then reopen Rex. Both commands use Swift from the Xcode Command Line Tools.
+Restore reads both files and rejects settings outside the same filter.
+Saved themes replace themes with matching IDs; other themes, sessions, and server
+connections are left alone. This is a filtered backup, not a full `defaults import`.
+
 ## Bat Theme
 
 Build the Bat theme cache after the first installation:
