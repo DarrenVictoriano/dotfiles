@@ -302,6 +302,8 @@ test_stow_platform_selection() (
     [ "$test_home/.config/leaf/config.toml" -ef "$REPO_DIR/leaf/.config/leaf/config.toml" ]
     [ "$test_home/.config/leaf/themes/tokyo-night.toml" -ef "$REPO_DIR/leaf/.config/leaf/themes/tokyo-night.toml" ]
     [ -L "$test_home/.config/mise" ]
+    [ -L "$test_home/.config/rex" ]
+    [ "$test_home/.config/rex/init.lua" -ef "$REPO_DIR/rex/.config/rex/init.lua" ]
     [ -L "$test_home/.config/yamlfmt" ]
     [ -L "$test_home/.zshrc" ]
 
