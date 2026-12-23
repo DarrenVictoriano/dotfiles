@@ -1,35 +1,39 @@
 rex.bind("cmd+k", "search_keybindings")
-rex.bind("ctrl+space>g", "client.palette.toggle")
-rex.bind("ctrl+space>shift+/", "client.key_hints.show")
-rex.bind("ctrl+space>space", "session.switch")
-rex.bind("ctrl+space>s", "toggle_session")
 -- rex.bind("ctrl+space>shift+9", "session.previous")
 -- rex.bind("ctrl+space>shift+0", "session.next")
 rex.bind("ctrl+space>shift+c", "session.new")
 rex.bind("ctrl+space>shift+x", "session.close")
 rex.bind("ctrl+space>shift+4", "session.rename")
-rex.bind("ctrl+space>ctrl+space", "pane.send_key", { key = "ctrl+space" }) -- pass throught
+rex.bind("ctrl+space>s", "toggle_session")
+rex.bind("ctrl+space>space", "session.switch")
+
+rex.bind("ctrl+space>shift+/", "client.key_hints.show")
+rex.bind("ctrl+space>g", "client.palette.toggle")
 rex.bind("ctrl+space>shift+r", "client.config.reload")
 rex.bind("ctrl+space>n", "client.tab.next")
 rex.bind("ctrl+space>b", "client.tab.previous")
 rex.bind("ctrl+space>c", "client.tab.new")
 rex.bind("ctrl+space>,", "client.tab.rename")
+rex.bind("ctrl+space>x", "client.close")
+
+-- pass through the ctrl + space if pressed twice
+rex.bind("ctrl+space>ctrl+space", "pane.send_key", { key = "ctrl+space" })
 rex.bind("ctrl+space>shift+\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+space>-", "pane.split", { direction = "down" })
-rex.bind("ctrl+space>f", "toggle_floating")
 rex.bind("ctrl+space>z", "pane.zoom")
 rex.bind("ctrl+space>shift+1", "pane.move_to_new_tab") -- this is prefix + !
 rex.bind("ctrl+space>w", "pane.go_to")
-rex.bind("ctrl+space>x", "client.close")
 rex.bind("ctrl+space>[", "pane.copy_mode.enter")
 rex.bind("ctrl+space>p", "pane.paste")
+rex.bind("ctrl+space>f", "toggle_floating")
 
+-- Pane Navigations
 rex.bind("ctrl+h", "pane.focus", { direction = "left" })
 rex.bind("ctrl+j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+k", "pane.focus", { direction = "up" })
 rex.bind("ctrl+l", "pane.focus", { direction = "right" })
 
--- Rex has no tmux repeat timer. Stay in resize mode until Enter or Escape.
+-- Pane Resize Mode
 rex.mode("repeat", { exclusive = true })
 rex.bind("ctrl+space>r", "client.mode.enter", { name = "repeat" })
 rex.bind("repeat/enter", "client.mode.exit")
@@ -43,6 +47,15 @@ rex.bind("repeat/shift+j", "pane.resize", { amount = 15, direction = "down" })
 rex.bind("repeat/shift+k", "pane.resize", { amount = 15, direction = "up" })
 rex.bind("repeat/shift+l", "pane.resize", { amount = 15, direction = "right" })
 rex.bind("repeat/=", "pane.balance")
+
+-- Font Resize Mode
+rex.mode("font", { exclusive = true })
+rex.bind("ctrl+space>t", "client.mode.enter", { name = "font" })
+rex.bind("font/enter", "client.mode.exit")
+rex.bind("font/escape", "client.mode.exit")
+rex.bind("font/shift+=", "client.font.increase")
+rex.bind("font/-", "client.font.decrease")
+rex.bind("font/0", "client.font.reset")
 
 -- iTerm2 sends EOT on Forward Delete, not on Backspace.
 rex.bind("delete", "pane.send_key", { key = "ctrl+d" })
@@ -129,9 +142,13 @@ local titles = {
 	["pane.resize"] = "Resize",
 	["pane.balance"] = "Balance Splits",
 	["pane.send_key"] = "Send",
+	["client.font.increase"] = "Increase Font Size",
+	["client.font.decrease"] = "Decrease Font Size",
+	["client.font.reset"] = "Reset Font Size",
 }
 
-local shifted = { ["1"] = "!", ["4"] = "$", ["9"] = "(", ["0"] = ")", ["/"] = "?", ["\\"] = "|" }
+local modeTitles = { ["repeat"] = "Resize", font = "Font" }
+local shifted = { ["1"] = "!", ["4"] = "$", ["9"] = "(", ["0"] = ")", ["/"] = "?", ["\\"] = "|", ["="] = "+" }
 local function shortcut(key)
 	key = key:gsub("^ctrl%+space>", "Prefix + ")
 	key = key:gsub("shift%+(.)$", function(k)
@@ -153,11 +170,11 @@ for i, binding in ipairs(rex.bindings()) do
 	local label = titles[action] or action:gsub("[._]", " ")
 	local key = shortcut(binding.key)
 	if binding.mode then
-		key = (binding.mode == "repeat" and "Resize" or binding.mode) .. " > " .. key
+		key = (modeTitles[binding.mode] or binding.mode) .. " > " .. key
 	end
 	if action == "client.mode.enter" or action == "client.mode.exit" then
 		local mode = args.name or binding.mode
-		label = (args.name and "Enter " or "Exit ") .. (mode == "repeat" and "Resize" or mode) .. " Mode"
+		label = (args.name and "Enter " or "Exit ") .. (modeTitles[mode] or mode) .. " Mode"
 	end
 	if args.direction then
 		label = label .. " " .. args.direction:gsub("^%l", string.upper)
