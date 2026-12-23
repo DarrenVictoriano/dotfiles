@@ -1,12 +1,12 @@
-rex.bind("cmd+k", "search_keybindings")
--- rex.bind("ctrl+space>shift+9", "session.previous")
--- rex.bind("ctrl+space>shift+0", "session.next")
+-- Sessions
 rex.bind("ctrl+space>shift+c", "session.new")
 rex.bind("ctrl+space>shift+x", "session.close")
 rex.bind("ctrl+space>shift+4", "session.rename")
-rex.bind("ctrl+space>s", "toggle_session")
 rex.bind("ctrl+space>space", "session.switch")
+-- rex.bind("ctrl+space>shift+9", "session.previous")
+-- rex.bind("ctrl+space>shift+0", "session.next")
 
+-- Clients
 rex.bind("ctrl+space>shift+/", "client.key_hints.show")
 rex.bind("ctrl+space>g", "client.palette.toggle")
 rex.bind("ctrl+space>shift+r", "client.config.reload")
@@ -16,8 +16,7 @@ rex.bind("ctrl+space>c", "client.tab.new")
 rex.bind("ctrl+space>,", "client.tab.rename")
 rex.bind("ctrl+space>x", "client.close")
 
--- pass through the ctrl + space if pressed twice
-rex.bind("ctrl+space>ctrl+space", "pane.send_key", { key = "ctrl+space" })
+-- Panes
 rex.bind("ctrl+space>shift+\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+space>-", "pane.split", { direction = "down" })
 rex.bind("ctrl+space>z", "pane.zoom")
@@ -25,7 +24,8 @@ rex.bind("ctrl+space>shift+1", "pane.move_to_new_tab") -- this is prefix + !
 rex.bind("ctrl+space>w", "pane.go_to")
 rex.bind("ctrl+space>[", "pane.copy_mode.enter")
 rex.bind("ctrl+space>p", "pane.paste")
-rex.bind("ctrl+space>f", "toggle_floating")
+-- pass through the ctrl + space if pressed twice
+rex.bind("ctrl+space>ctrl+space", "pane.send_key", { key = "ctrl+space" })
 
 -- Pane Navigations
 rex.bind("ctrl+h", "pane.focus", { direction = "left" })
@@ -60,6 +60,12 @@ rex.bind("font/0", "client.font.reset")
 -- iTerm2 sends EOT on Forward Delete, not on Backspace.
 rex.bind("delete", "pane.send_key", { key = "ctrl+d" })
 
+-- Custom Actions
+rex.bind("cmd+k", "search_keybindings")
+rex.bind("ctrl+space>s", "toggle_session")
+rex.bind("ctrl+space>f", "toggle_floating")
+
+-- Toggle Session Action
 rex.action({
 	name = "toggle_session",
 	title = "Toggle Last Session",
@@ -72,6 +78,7 @@ rex.action({
 	end,
 })
 
+-- Toggle Floating Action
 rex.action({
 	name = "toggle_floating",
 	title = "Toggle Floating Pane",
@@ -188,6 +195,7 @@ for i, binding in ipairs(rex.bindings()) do
 	items[i] = { id = tostring(i), title = label .. "    " .. key }
 end
 
+-- Search Bindings Action
 rex.action({
 	name = "search_keybindings",
 	title = "Search Keybindings",
