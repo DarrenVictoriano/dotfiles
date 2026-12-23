@@ -44,16 +44,20 @@ manually.
 
 Stow links `init.lua` for keybindings and actions. Rex stores its UI preferences
 separately. From the repository root, run `_bin/rex-backup` after changing them.
-Review both files in `rex/.config/rex/` before committing:
+Review the backup files in `rex/.config/rex/` before committing:
 
 - `settings.json` contains `Workspace.*` preferences except for custom themes and
   local state excluded by `isPortable` in `_bin/rex-settings.swift`.
 - `themes.json` contains the decoded custom themes. Keep theme IDs consistent
   with the selected themes in `settings.json` when editing by hand.
+- `shortcuts.json` contains shortcuts recorded in Rex Settings, including the
+  global Quick Terminal hotkey. If Rex has no shortcuts file, backup leaves any
+  existing shortcut backup unchanged.
 
 On another Mac, **quit Rex** and run `_bin/rex-restore` from Terminal or Ghostty,
 then reopen Rex. Both commands use Swift from the Xcode Command Line Tools.
-Restore reads both files and rejects settings outside the same filter.
+Restore replaces GUI shortcuts only if `shortcuts.json` is present. Older backups
+leave them untouched. Restore rejects settings outside the same filter.
 Saved themes replace themes with matching IDs; other themes, sessions, and server
 connections are left alone. This is a filtered backup, not a full `defaults import`.
 

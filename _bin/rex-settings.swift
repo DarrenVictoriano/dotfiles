@@ -5,6 +5,9 @@ let directory = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
     .appendingPathComponent("../rex/.config/rex").standardizedFileURL
 let settingsFile = directory.appendingPathComponent("settings.json")
 let themesFile = directory.appendingPathComponent("themes.json")
+let shortcutsFile = directory.appendingPathComponent("shortcuts.json")
+let appShortcuts = URL.applicationSupportDirectory
+    .appendingPathComponent("\(domain)/Shortcuts/shortcuts.json")
 let themesKey = "Workspace.customThemes"
 
 // Keep local state and one-time migrations out of the shared UI preferences.
@@ -25,6 +28,22 @@ func fail(_ message: String) -> Never {
 
 func prettyJSON(_ value: Any) throws -> Data {
     try JSONSerialization.data(withJSONObject: value, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]) + Data([10])
+}
+
+// Keep Rex's entire shortcut layer, including removals and migration metadata.
+func shortcuts(at url: URL) throws -> Data? {
+    let data: Data
+    do {
+        data = try Data(contentsOf: url)
+    } catch CocoaError.fileReadNoSuchFile {
+        return nil
+    }
+    guard let document = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+          document["version"] as? Int == 1,
+          let layer = document["layer"] as? [String: Any], layer["name"] as? String == "settings" else {
+        fail("Unrecognized Rex shortcuts in \(url.path)")
+    }
+    return data
 }
 
 // Rex stores its imported themes together as a JSON array inside plist data.
@@ -49,8 +68,15 @@ do {
         }
         let settingsData = try prettyJSON(settings)
         let themesData = try prettyJSON(imported)
+        let shortcutData = try shortcuts(at: appShortcuts)
         try themesData.write(to: themesFile, options: .atomic)
         try settingsData.write(to: settingsFile, options: .atomic)
+        if let shortcutData {
+            try shortcutData.write(to: shortcutsFile, options: .atomic)
+            print("Saved GUI shortcuts.")
+        } else {
+            print("No GUI shortcuts file found. Shortcut backup unchanged.")
+        }
         print("Saved \(settings.count) settings and \(imported.count) custom theme(s) to \(directory.path)")
 
     case "restore":
@@ -70,6 +96,12 @@ do {
             let existing = try current[themesKey].map(themes) ?? []
             let local = existing.filter { !ids.contains($0["id"] as! String) }
             settings[themesKey] = try JSONSerialization.data(withJSONObject: imported + local, options: .sortedKeys)
+        }
+        if let shortcutData = try shortcuts(at: shortcutsFile) {
+            try FileManager.default.createDirectory(at: appShortcuts.deletingLastPathComponent(),
+                                                    withIntermediateDirectories: true)
+            try shortcutData.write(to: appShortcuts, options: .atomic)
+            print("Restored GUI shortcuts.")
         }
         CFPreferencesSetMultiple(settings as CFDictionary, nil, domain as CFString,
                                  kCFPreferencesCurrentUser, kCFPreferencesAnyHost)
