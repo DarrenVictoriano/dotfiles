@@ -113,6 +113,7 @@ local titles = {
 	["session.close"] = "Close Session",
 	["session.rename"] = "Rename Session",
 	["client.config.reload"] = "Reload Configuration",
+	["client.tab.next"] = "Next Tab",
 	["client.tab.previous"] = "Previous Tab",
 	["client.tab.new"] = "New Tab",
 	["client.tab.rename"] = "Rename Tab",
