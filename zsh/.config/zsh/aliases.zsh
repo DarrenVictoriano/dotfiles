@@ -24,4 +24,3 @@ alias kswitchcontext='kubectl config use-context $(kubectl config get-contexts -
 alias tmux-keys='tmux list-keys | fzf'
 alias tmux='tmux -f ~/.config/tmux/tmux.conf'
 
-
