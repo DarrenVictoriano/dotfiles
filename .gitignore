@@ -1,9 +1,9 @@
-
 # Ignore installed tmux plugins, but track TPM submodule
 tmux/.config/tmux/plugins/*
 !tmux/.config/tmux/plugins/tpm
 
-
 # ignore shaders
 hyperland/.config/hypr/shaders/
 
+# Machine-specific mise overrides
+mise/.config/mise/config.local.toml
