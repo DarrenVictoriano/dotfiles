@@ -243,7 +243,7 @@ run = 'move-node-to-workspace S'
 
 # auto move to workspace D
 [[on-window-detected]]
-if.app-id = 'com.mitchellh.ghostty'
+if.app-id = 'com.superlogical.rex'
 run = 'move-node-to-workspace D'
 
 [[on-window-detected]]
@@ -251,6 +251,10 @@ if.app-id = 'com.jetbrains.pycharm.ce'
 run = 'move-node-to-workspace D'
 
 # auto move to workspace A
+[[on-window-detected]]
+if.app-id = 'com.mitchellh.ghostty'
+run = 'move-node-to-workspace A'
+
 [[on-window-detected]]
 if.app-id = 'com.microsoft.teams2'
 run = 'move-node-to-workspace A'
