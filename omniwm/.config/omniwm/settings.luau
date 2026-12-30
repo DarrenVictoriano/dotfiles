@@ -220,11 +220,11 @@ local settings: OmniWMSettings = {
     },
     hotkeys = {
         {
-            binding = "Unassigned",
+            binding = "Option+Command+S",
             id = "toggleScratchpad.1",
         },
         {
-            binding = "Unassigned",
+            binding = "Option+Command+Shift+S",
             id = "assignFocusedWindowToScratchpad.1",
         },
         {
@@ -444,7 +444,7 @@ local settings: OmniWMSettings = {
             id = "moveToWorkspaceSlot.9",
         },
         {
-            binding = "Unassigned",
+            binding = "Option+Tab",
             id = "workspaceBackAndForth",
         },
         {
@@ -632,7 +632,7 @@ local settings: OmniWMSettings = {
             id = "moveWorkspaceToMonitor.left",
         },
         {
-            binding = "Unassigned",
+            binding = "Option+Shift+Tab",
             id = "moveWorkspaceToMonitor.right",
         },
         {
@@ -816,7 +816,7 @@ local settings: OmniWMSettings = {
             id = "cycleSizeForward",
         },
         {
-            binding = "Option+Comma",
+            binding = "Option+Shift+Comma",
             id = "cycleSizeBackward",
         },
         {
@@ -1224,7 +1224,7 @@ local settings: OmniWMSettings = {
             id = "toggleQuakeTerminal",
         },
         {
-            binding = "Unassigned",
+            binding = "Option+Comma",
             id = "toggleWorkspaceLayout",
         },
         {
