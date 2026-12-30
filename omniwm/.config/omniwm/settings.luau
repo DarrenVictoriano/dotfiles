@@ -692,7 +692,7 @@ local settings: OmniWMSettings = {
             id = "moveColumnToLast",
         },
         {
-            binding = "Option+T",
+            binding = "Unassigned",
             id = "toggleColumnTabbed",
         },
         {
@@ -1356,7 +1356,7 @@ local settings: OmniWMSettings = {
         showAllMonitors = false,
         showAppNames = false,
         showIcon = true,
-        showLayout = false,
+        showLayout = true,
         showStateBadges = true,
         showWorkspaceName = false,
         useWorkspaceId = false,

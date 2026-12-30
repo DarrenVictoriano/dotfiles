@@ -25,9 +25,8 @@ resize("Command+Option+Shift+L", "horizontal", "grow")
 resize("Command+Option+Shift+J", "vertical", "grow")
 resize("Command+Option+Shift+K", "vertical", "shrink")
 
--- Hyprland fullscreen and group toggle chords.
+-- Hyprland fullscreen chord.
 wm.keymap.set("Option+Command+O", wm.cmd.toggleFullscreen())
-wm.keymap.set("Option+Command+Semicolon", wm.cmd.toggleColumnTabbed())
 
 -- AeroSpace "layout tiles" equivalent: return to Dwindle and balance sizes.
 wm.keymap.set("Option+Slash", function(ctx: ConfigContext)
