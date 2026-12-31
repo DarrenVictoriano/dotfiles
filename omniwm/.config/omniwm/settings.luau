@@ -18,6 +18,8 @@ local settings: OmniWMSettings = {
             id = "486CEFA6-69AA-4A3C-AF27-BCD38F4F138B",
             minHeight = 375,
             minWidth = 500,
+            assignToWorkspace = "4",
+            layout = "tile",
         },
         {
             bundleId = "dev.zed.Zed",
@@ -30,6 +32,8 @@ local settings: OmniWMSettings = {
             id = "81426D13-C1A5-475E-AFBC-00BBA05042D0",
             minHeight = 220,
             minWidth = 574,
+            assignToWorkspace = "4",
+            layout = "tile",
         },
         {
             bundleId = "app.zen-browser.zen",
@@ -58,14 +62,19 @@ local settings: OmniWMSettings = {
         {
             bundleId = "com.hnc.Discord",
             id = "AF752D95-8497-4844-BE20-4C93E73BAEF2",
-            minHeight = 500,
-            minWidth = 800,
+            minHeight = 1388,
+            minWidth = 3420,
+            assignToWorkspace = "2",
+            layout = "tile",
+            assignToWorkspaceForAllWindows = true,
         },
         {
             bundleId = "com.mitchellh.ghostty",
             id = "7876C9EF-437E-4D4F-9C27-B1B02F4AABCE",
             minHeight = 48,
             minWidth = 90,
+            assignToWorkspace = "1",
+            layout = "tile",
         },
         {
             bundleId = "com.microsoft.Outlook",
@@ -78,6 +87,19 @@ local settings: OmniWMSettings = {
             id = "552FB77D-BF0E-4737-90A6-B5BC6986C579",
             minHeight = 320,
             minWidth = 660,
+            layout = "float",
+        },
+        {
+            assignToWorkspace = "3",
+            bundleId = "com.superlogical.rex",
+            id = "33B89F41-F9C1-4238-9314-0E2EC79EA8B8",
+            layout = "tile",
+        },
+        {
+            assignToWorkspace = "1",
+            bundleId = "com.amazon.Lassen",
+            id = "40317D39-D6FC-4259-8968-0CE2D4D4ABB2",
+            layout = "tile",
         },
     },
     appTheming = {
@@ -112,7 +134,12 @@ local settings: OmniWMSettings = {
             enabled = false,
             strength = 0.05,
         },
-        width = 5,
+        width = 3,
+        glow = {
+            enabled = false,
+            opacity = 0.6,
+            radius = 8,
+        },
     },
     clipboard = {
         historyEnabled = false,
@@ -137,7 +164,7 @@ local settings: OmniWMSettings = {
         moveToRootStable = true,
         resizeStepPercent = 5,
         singleWindowFit = "fill",
-        smartSplit = false,
+        smartSplit = true,
         splitWidthMultiplier = 1,
         useGlobalGaps = true,
     },
@@ -156,14 +183,14 @@ local settings: OmniWMSettings = {
         raiseOnMouseFocus = false,
     },
     gaps = {
-        fullscreenUsesOuterGaps = false,
+        fullscreenUsesOuterGaps = true,
         outer = {
-            bottom = 0,
-            left = 0,
-            right = 0,
-            top = 0,
+            bottom = 10,
+            left = 10,
+            right = 10,
+            top = 10,
         },
-        size = 16,
+        size = 10,
     },
     general = {
         animationSpeed = 1,
@@ -220,11 +247,11 @@ local settings: OmniWMSettings = {
     },
     hotkeys = {
         {
-            binding = "Unassigned",
+            binding = "Option+Command+S",
             id = "toggleScratchpad.1",
         },
         {
-            binding = "Unassigned",
+            binding = "Option+Command+Shift+S",
             id = "assignFocusedWindowToScratchpad.1",
         },
         {
@@ -632,7 +659,7 @@ local settings: OmniWMSettings = {
             id = "moveWorkspaceToMonitor.left",
         },
         {
-            binding = "Unassigned",
+            binding = "Option+Shift+Tab",
             id = "moveWorkspaceToMonitor.right",
         },
         {
@@ -692,7 +719,7 @@ local settings: OmniWMSettings = {
             id = "moveColumnToLast",
         },
         {
-            binding = "Option+T",
+            binding = "Unassigned",
             id = "toggleColumnTabbed",
         },
         {
@@ -812,11 +839,11 @@ local settings: OmniWMSettings = {
             id = "moveColumnToIndex.9",
         },
         {
-            binding = "Option+Period",
+            binding = "Option+N",
             id = "cycleSizeForward",
         },
         {
-            binding = "Option+Comma",
+            binding = "Unassigned",
             id = "cycleSizeBackward",
         },
         {
@@ -1224,7 +1251,7 @@ local settings: OmniWMSettings = {
             id = "toggleQuakeTerminal",
         },
         {
-            binding = "Unassigned",
+            binding = "Option+Comma",
             id = "toggleWorkspaceLayout",
         },
         {
@@ -1270,8 +1297,8 @@ local settings: OmniWMSettings = {
             0.6666666666666666,
         },
         defaultContainerPrimarySpan = 0.5,
-        edgeGaps = true,
-        edgePeekPercent = 0,
+        edgeGaps = false,
+        edgePeekPercent = 1,
         fitToVisibleContainerCount = false,
         infiniteLoop = false,
         keepExistingWindowWidth = false,
@@ -1356,7 +1383,7 @@ local settings: OmniWMSettings = {
         showAllMonitors = false,
         showAppNames = false,
         showIcon = true,
-        showLayout = false,
+        showLayout = true,
         showStateBadges = true,
         showWorkspaceName = false,
         useWorkspaceId = false,
@@ -1433,7 +1460,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "BEB842B5-E894-4791-9FD1-397C3CDD3538",
-            layoutType = "default",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "main",
             },
@@ -1442,7 +1469,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "248AA883-2261-4D45-943C-79C0E46A232B",
-            layoutType = "niri",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "main",
             },
