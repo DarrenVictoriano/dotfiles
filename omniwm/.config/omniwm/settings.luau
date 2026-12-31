@@ -18,6 +18,8 @@ local settings: OmniWMSettings = {
             id = "486CEFA6-69AA-4A3C-AF27-BCD38F4F138B",
             minHeight = 375,
             minWidth = 500,
+            assignToWorkspace = "4",
+            layout = "tile",
         },
         {
             bundleId = "dev.zed.Zed",
@@ -30,6 +32,8 @@ local settings: OmniWMSettings = {
             id = "81426D13-C1A5-475E-AFBC-00BBA05042D0",
             minHeight = 220,
             minWidth = 574,
+            assignToWorkspace = "4",
+            layout = "tile",
         },
         {
             bundleId = "app.zen-browser.zen",
@@ -58,14 +62,19 @@ local settings: OmniWMSettings = {
         {
             bundleId = "com.hnc.Discord",
             id = "AF752D95-8497-4844-BE20-4C93E73BAEF2",
-            minHeight = 500,
-            minWidth = 800,
+            minHeight = 1388,
+            minWidth = 3420,
+            assignToWorkspace = "2",
+            layout = "tile",
+            assignToWorkspaceForAllWindows = true,
         },
         {
             bundleId = "com.mitchellh.ghostty",
             id = "7876C9EF-437E-4D4F-9C27-B1B02F4AABCE",
             minHeight = 48,
             minWidth = 90,
+            assignToWorkspace = "1",
+            layout = "tile",
         },
         {
             bundleId = "com.microsoft.Outlook",
@@ -78,6 +87,19 @@ local settings: OmniWMSettings = {
             id = "552FB77D-BF0E-4737-90A6-B5BC6986C579",
             minHeight = 320,
             minWidth = 660,
+            layout = "float",
+        },
+        {
+            assignToWorkspace = "3",
+            bundleId = "com.superlogical.rex",
+            id = "33B89F41-F9C1-4238-9314-0E2EC79EA8B8",
+            layout = "tile",
+        },
+        {
+            assignToWorkspace = "1",
+            bundleId = "com.amazon.Lassen",
+            id = "40317D39-D6FC-4259-8968-0CE2D4D4ABB2",
+            layout = "tile",
         },
     },
     appTheming = {
@@ -1447,7 +1469,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "248AA883-2261-4D45-943C-79C0E46A232B",
-            layoutType = "niri",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "main",
             },
