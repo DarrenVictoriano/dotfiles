@@ -3,39 +3,23 @@ return {
         default = {
             theme = "tokyo-night",
             workspaceBar = {
-                fullWidth = true,
+                fullWidth = false,
                 showFloatingWindows = true,
                 deduplicateAppIcons = false,
                 hideEmptyWorkspaces = false,
                 revealModifier = "off",
                 showItemBackgrounds = false,
+                position = "overlappingMenuBar",
+                windowLevel = "popup",
+                notchMode = "off",
             },
-            center = {
-                "active-window",
-            },
+            center = {},
             leading = {
-                "apple-menu",
-                "app-menu",
-                "omniwm",
                 "workspaces",
                 "scratchpads",
             },
             trailing = {
-                "status-item@kensingtonkonductor-tb",
-                "status-item@lulu",
-                "status-item@monitorcontrol",
-                "status-item@raycast",
-                "status-item@rex",
-                "status-item@hammerspoon-2",
-                "status-item@homerow",
-                "media",
-                "volume",
-                "wifi",
-                "clock",
-                "battery-details",
-                "control-center",
                 "system-stats",
-                "notifications",
             },
             widgets = {
                 ["status-item"] = {
@@ -95,6 +79,15 @@ return {
                     display = "themed",
                     ordinal = 0.0,
                     hideWhenInactive = true,
+                },
+                ["status-item@itsycal-2"] = {
+                    bundleID = "com.mowglii.ItsycalApp",
+                    display = "themed",
+                    ordinal = 0.0,
+                    hideWhenInactive = true,
+                },
+                clock = {
+                    icon = false,
                 },
             },
             hiddenBar = {
