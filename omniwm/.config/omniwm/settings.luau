@@ -112,7 +112,12 @@ local settings: OmniWMSettings = {
             enabled = false,
             strength = 0.05,
         },
-        width = 5,
+        width = 3,
+        glow = {
+            enabled = false,
+            opacity = 0.6,
+            radius = 8,
+        },
     },
     clipboard = {
         historyEnabled = false,
@@ -137,7 +142,7 @@ local settings: OmniWMSettings = {
         moveToRootStable = true,
         resizeStepPercent = 5,
         singleWindowFit = "fill",
-        smartSplit = false,
+        smartSplit = true,
         splitWidthMultiplier = 1,
         useGlobalGaps = true,
     },
@@ -156,14 +161,14 @@ local settings: OmniWMSettings = {
         raiseOnMouseFocus = false,
     },
     gaps = {
-        fullscreenUsesOuterGaps = false,
+        fullscreenUsesOuterGaps = true,
         outer = {
-            bottom = 0,
-            left = 0,
-            right = 0,
-            top = 0,
+            bottom = 10,
+            left = 10,
+            right = 10,
+            top = 10,
         },
-        size = 16,
+        size = 10,
     },
     general = {
         animationSpeed = 1,
@@ -444,7 +449,7 @@ local settings: OmniWMSettings = {
             id = "moveToWorkspaceSlot.9",
         },
         {
-            binding = "Option+Tab",
+            binding = "Unassigned",
             id = "workspaceBackAndForth",
         },
         {
@@ -812,11 +817,11 @@ local settings: OmniWMSettings = {
             id = "moveColumnToIndex.9",
         },
         {
-            binding = "Option+Period",
+            binding = "Option+N",
             id = "cycleSizeForward",
         },
         {
-            binding = "Option+Shift+Comma",
+            binding = "Unassigned",
             id = "cycleSizeBackward",
         },
         {
@@ -1270,8 +1275,8 @@ local settings: OmniWMSettings = {
             0.6666666666666666,
         },
         defaultContainerPrimarySpan = 0.5,
-        edgeGaps = true,
-        edgePeekPercent = 0,
+        edgeGaps = false,
+        edgePeekPercent = 1,
         fitToVisibleContainerCount = false,
         infiniteLoop = false,
         keepExistingWindowWidth = false,
@@ -1433,7 +1438,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "BEB842B5-E894-4791-9FD1-397C3CDD3538",
-            layoutType = "default",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "main",
             },
